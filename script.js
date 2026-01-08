@@ -1,52 +1,57 @@
 console.log("hello world");
 
-function getComputerChoice(){
-    const randomNum = Math.floor(Math.random()*3);
+function getComputerChoice() {
+    const randomNum = Math.floor(Math.random() * 3);
     if (randomNum === 0) return "rock";
     if (randomNum === 1) return "paper";
-    return "scissor";
+    return "scissors";
 }
 
-function getHumanChoice(){
-    const userInput = prompt("enter rock paper or scissor : ");
-    return userInput.toLowerCase();
+function getHumanChoice() {
+    const choice = prompt("Enter rock, paper, or scissors:");
+    return choice.toLowerCase();
 }
 
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound(humanChoice, computerChoice){
-    if (humanChoice === computerChoice){
-        console.log("It's a tie!");
-    }else if(
-        (humanChoice === "rock" && computerChoice === "scissor") ||
+function playRound(humanChoice, computerChoice) {
+    humanChoice = humanChoice.toLowerCase();
+
+    if (humanChoice === computerChoice) {
+        console.log(`It's a tie! You both chose ${humanChoice}`);
+    } else if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
         (humanChoice === "paper" && computerChoice === "rock") ||
-        (humanChoice === "scissor" && computerChoice === "paper")
-    ){
-        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+        (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
         humanScore++;
-    }else{
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+    } else {
         computerScore++;
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
     }
 
-    console.log(`Score => You: ${humanScore} | Computer: ${computerScore}`);
+    console.log(`Score - You: ${humanScore} | Computer: ${computerScore}`);
 }
 
-function playGame(){
-    for (let i = 0; i < 5; i++){
-        const humanChoice = getHumanChoice();
-        const computerChoice = getComputerChoice();
-        playRound(humanChoice, computerChoice);
+function playGame() {
+    humanScore = 0;
+    computerScore = 0;
+
+    for (let i = 0; i <= 5; i++) {
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
     }
 
-    if (humanScore > computerScore){
-        console.log("you won");
-
-    }
-    else if (computerScore > humanScore){
-        console.log("computer won");
-
+    if (humanScore > computerScore) {
+        console.log("🏆 You are the overall winner!");
+    } else if (computerScore > humanScore) {
+        console.log("💻 Computer wins the game!");
+    } else {
+        console.log("🤝 The game is a tie!");
     }
 }
-    playGame();
+
+playGame();
